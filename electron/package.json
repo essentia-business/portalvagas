@@ -8,6 +8,7 @@
   "build": {
     "appId": "com.essentia.vagas.desktop",
     "productName": "Essentia Vagas",
+    "icon": "icon.png",
     "directories": { "output": "dist" },
     "win": { "target": "nsis", "artifactName": "EssentiaVagas-Setup-${version}.${ext}" },
     "nsis": { "oneClick": false, "perMachine": false, "allowToChangeInstallationDirectory": true }
