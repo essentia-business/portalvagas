@@ -1,7 +1,7 @@
 const { app, BrowserWindow, shell } = require('electron');
 function createWindow () {
   const win = new BrowserWindow({ width: 1200, height: 820, title: 'Essentia Vagas' });
-  win.loadURL('https://vagas.essentiabusiness.com');
+  win.loadURL('https://vagas.essentiabusiness.com/entrar?app=1');
   win.webContents.setWindowOpenHandler(({ url }) => { shell.openExternal(url); return { action: 'deny' }; });
 }
 app.whenReady().then(() => {

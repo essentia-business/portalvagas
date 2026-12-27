@@ -2,5 +2,5 @@
   "appId": "com.essentia.vagas",
   "appName": "Essentia Vagas",
   "webDir": "www",
-  "server": { "url": "https://vagas.essentiabusiness.com", "cleartext": false }
+  "server": { "url": "https://vagas.essentiabusiness.com/entrar?app=1", "cleartext": false }
 }
