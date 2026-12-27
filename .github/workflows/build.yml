@@ -6,7 +6,21 @@ on:
 permissions:
   contents: write
 jobs:
+  icon:
+    runs-on: ubuntu-latest
+    steps:
+      - run: sudo apt-get update && sudo apt-get install -y librsvg2-bin imagemagick
+      - run: curl -sL https://vagas.essentiabusiness.com/assets/icone.svg -o icon.svg
+      - run: rsvg-convert -w 1024 -h 1024 -b "#0f1b2d" icon.svg -o icon.png
+      - run: convert -size 2732x2732 xc:"#0f1b2d" \( icon.png -resize 1200x1200 \) -gravity center -composite splash.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: appicon
+          path: |
+            icon.png
+            splash.png
   android:
+    needs: icon
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -17,8 +31,13 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
+      - uses: actions/download-artifact@v4
+        with:
+          name: appicon
+          path: assets
       - run: npm install
       - run: npx cap add android
+      - run: npx @capacitor/assets@3 generate --android
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
       - run: cp android/app/build/outputs/apk/debug/app-debug.apk EssentiaVagas.apk
       - uses: actions/upload-artifact@v4
@@ -26,12 +45,17 @@ jobs:
           name: android-apk
           path: EssentiaVagas.apk
   windows:
+    needs: icon
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      - uses: actions/download-artifact@v4
+        with:
+          name: appicon
+          path: electron
       - run: cd electron && npm install && npm run dist
       - uses: actions/upload-artifact@v4
         with:
@@ -49,4 +73,6 @@ jobs:
         with:
           tag_name: app-latest
           name: Essentia Vagas (instaladores)
-          files: artifacts/**/*
+          files: |
+            artifacts/android-apk/*
+            artifacts/windows-exe/*
